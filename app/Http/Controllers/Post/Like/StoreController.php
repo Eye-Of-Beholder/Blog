@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Http\Controllers\Post\Like;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\Post\Comment\StoreRequest;
+use App\Models\Comment;
+use App\Models\Post;
+
+class StoreController extends Controller
+{
+    public function __invoke(Post $post)
+    {
+        $user = auth()->user();
+        if (!$user) {
+            abort(401);
+        }
+        auth()->user()->likedPosts()->toggle($post->id);
+        return redirect()->back();
+    }
+}
